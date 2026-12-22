@@ -12,6 +12,7 @@
 
 const translations = {
   ms: {
+    storeAll: "Lihat semua karya &amp; produk",
     labelVideo: "VIDEO PENGENALAN",
     videoTitle: "Satu idea, pelbagai karya.",
     videoFallback: "Muat turun video",
@@ -81,6 +82,7 @@ const translations = {
   },
 
   en: {
+    storeAll: "See all works &amp; products",
     labelVideo: "INTRODUCTION VIDEO",
     videoTitle: "One idea, many works.",
     videoFallback: "Download the video",
