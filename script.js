@@ -146,8 +146,8 @@ const translations = {
 
 /* Labels for the header controls (not part of page copy). */
 const ui = {
-  ms: { toggleText: "EN", toggleLabel: "Switch to English", menuOpen: "Buka menu", menuClose: "Tutup menu" },
-  en: { toggleText: "BM", toggleLabel: "Tukar ke Bahasa Melayu", menuOpen: "Open menu", menuClose: "Close menu" }
+  ms: { toggleText: "EN", toggleLabel: "Switch to English", menuOpen: "Buka menu", menuClose: "Tutup menu", zoom: "Besarkan gambar", close: "Tutup" },
+  en: { toggleText: "BM", toggleLabel: "Tukar ke Bahasa Melayu", menuOpen: "Open menu", menuClose: "Close menu", zoom: "Enlarge picture", close: "Close" }
 };
 
 const STORAGE_KEY = "hh-language";
@@ -191,6 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
     langToggle.setAttribute("aria-label", ui[lang].toggleLabel);
     langToggle.title = ui[lang].toggleLabel;
     updateMenuLabel();
+    updateViewerLabels();
     storeLang(lang);
   }
 
@@ -252,11 +253,53 @@ document.addEventListener("DOMContentLoaded", () => {
   else mobileQuery.addListener(syncNavVisibility);
   syncNavVisibility();
 
+  /* ---------- Image viewer (gallery) ---------- */
+  const zoomButtons = [];
+  let lightbox, lightboxImg, lightboxClose;
+
+  if (typeof HTMLDialogElement === "function") {
+    lightbox = document.createElement("dialog");
+    lightbox.className = "lightbox";
+    lightboxClose = document.createElement("button");
+    lightboxClose.type = "button";
+    lightboxImg = document.createElement("img");
+    lightbox.append(lightboxClose, lightboxImg);
+    document.body.appendChild(lightbox);
+    // Any click closes: the close button, the picture or the backdrop.
+    const unlock = () => document.body.classList.remove("menu-open");
+    lightbox.addEventListener("click", () => { lightbox.close(); unlock(); });
+    lightbox.addEventListener("close", unlock); // Esc key
+
+    document.querySelectorAll("#gallery figure").forEach(figure => {
+      const img = figure.querySelector("img");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "zoom-button";
+      button.addEventListener("click", () => {
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt;
+        document.body.classList.add("menu-open"); // stops the page scrolling behind
+        lightbox.showModal();
+      });
+      figure.appendChild(button);
+      zoomButtons.push({ button, img });
+    });
+  }
+
+  function updateViewerLabels() {
+    zoomButtons.forEach(({ button, img }) => button.setAttribute("aria-label", ui[lang].zoom + ": " + img.alt));
+    if (lightboxClose) lightboxClose.textContent = ui[lang].close;
+  }
+
   /* ---------- Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
   /* ---------- Reveal on scroll ---------- */
-  const revealEls = document.querySelectorAll(".reveal");
+  document.querySelectorAll(".work-card, .timeline-item").forEach((el, i) => {
+    el.classList.add("stagger");
+    el.style.transitionDelay = (i % 3) * 90 + "ms, " + (i % 3) * 90 + "ms, 0s";
+  });
+  const revealEls = document.querySelectorAll(".reveal, .stagger");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
