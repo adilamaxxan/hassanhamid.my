@@ -70,9 +70,9 @@ body.menu-open { overflow: hidden; }
   display: grid; place-items: center;
   font-family: var(--serif); font-size: 11px; letter-spacing: 0; color: var(--gold);
 }
-.nav { display: flex; gap: 25px; font-size: 11px; text-transform: uppercase; letter-spacing: .13em; }
-.nav a { opacity: .78; transition: opacity .2s, color .2s; }
-.nav a:hover, .nav a:focus-visible { opacity: 1; color: #d7c59e; }
+.nav { display: flex; gap: 26px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
+.nav a { color: var(--gold-soft); padding: 6px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.nav a:hover, .nav a:focus-visible { color: #fff; border-bottom-color: var(--gold); }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .lang {
   background: none; border: 1px solid rgba(255, 255, 255, .35); color: #fff;
@@ -291,7 +291,7 @@ body.menu-open { overflow: hidden; }
     transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
   }
   .nav.open { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease; }
-  .nav a { opacity: 1; padding: 16px 0; border-bottom: 1px solid var(--lightline); }
+  .nav a { padding: 16px 0; border-bottom: 1px solid var(--lightline); }
 
   .hero { grid-template-columns: 1fr; padding: 120px 6vw 60px; gap: 45px; }
   .hero-portrait { justify-self: start; max-width: 520px; }
