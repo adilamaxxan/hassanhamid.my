@@ -12,6 +12,9 @@
 
 const translations = {
   ms: {
+    labelVideo: "VIDEO PENGENALAN",
+    videoTitle: "Satu idea, pelbagai karya.",
+    videoFallback: "Muat turun video",
     skipLink: "Langkau ke kandungan",
     navJourney: "Journey", navWorks: "Works", navReflections: "Reflections", navGallery: "Gallery", navStore: "Store", navContact: "Contact",
     heroEyebrow: "A LIFELONG LEARNER &amp; INDEPENDENT CREATOR",
@@ -78,6 +81,9 @@ const translations = {
   },
 
   en: {
+    labelVideo: "INTRODUCTION VIDEO",
+    videoTitle: "One idea, many works.",
+    videoFallback: "Download the video",
     skipLink: "Skip to content",
     navJourney: "Journey", navWorks: "Works", navReflections: "Reflections", navGallery: "Gallery", navStore: "Store", navContact: "Contact",
     heroEyebrow: "A LIFELONG LEARNER &amp; INDEPENDENT CREATOR",

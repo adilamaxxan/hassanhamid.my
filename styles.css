@@ -146,6 +146,10 @@ body.menu-open { overflow: hidden; }
 .statement p, .reflection p, .store p { color: #bdb5aa; max-width: 580px; font-size: 17px; }
 .small-note { border-left: 1px solid var(--gold); padding-left: 20px; font-size: 13px !important; }
 
+/* ---------- Intro video ---------- */
+.intro-video h2 { font: 400 clamp(32px, 3.8vw, 54px)/1.1 var(--serif); letter-spacing: -.03em; margin: 0 0 40px; }
+.intro-video video { display: block; width: 100%; max-width: 1100px; height: auto; aspect-ratio: 16 / 9; background: var(--dark); }
+
 /* ---------- Journey / timeline ---------- */
 .timeline { border-top: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
 .timeline-item { display: grid; grid-template-columns: 150px 1fr; gap: 35px; padding: 28px 0; border-bottom: 1px solid var(--line); }
