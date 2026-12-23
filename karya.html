@@ -19,7 +19,11 @@
     .cover { aspect-ratio: 4 / 3; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 28px; text-align: center; background: linear-gradient(150deg, #2b261f, #15130f); border-bottom: 1px solid var(--lightline); }
     .cover small { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
     .cover span { font: 400 28px/1.15 var(--serif); }
+    .cover.has-img { justify-content: flex-start; gap: 12px; padding: 18px 18px 20px; }
+    .cover.has-img img { flex: 1 1 0; min-height: 0; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
     .product-card-body { flex: 1; }
+    .shop .price { font: 400 21px/1.2 var(--serif); color: var(--gold-soft); margin-top: 8px; }
+    .shop .price span { font: 400 12px var(--sans); color: #bdb5aa; }
     .shop .contents { color: var(--gold-soft); font-size: 12px; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
     .product-card-body .actions a { margin: 0; }
@@ -57,10 +61,11 @@
       <p>Klik pada mana-mana pautan untuk melihat atau mendapatkan produk.</p>
       <div class="product-grid">
         <article class="product-card">
-          <div class="cover" aria-hidden="true"><small>E-Book &amp; Penulisan</small><span>Rambling Nonsense</span></div>
+          <div class="cover has-img" aria-hidden="true"><small>E-Book &amp; Penulisan</small><img src="assets/cover-rambling-nonsense.webp" alt="" width="656" height="720" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <h3>Rambling Nonsense</h3>
             <p>25 cerita pendek dalam bahasa Inggeris.</p>
+            <p class="price">USD 2.99+</p>
             <div class="actions"><a class="btn btn-primary" href="http://hassanabdulhamid.bandcamp.com/follow_me" target="_blank" rel="noopener">Dapatkan</a></div>
           </div>
         </article>
@@ -73,44 +78,49 @@
           </div>
         </article>
         <article class="product-card">
-          <div class="cover" aria-hidden="true"><small>E-Book &amp; Penulisan</small><span>AI untuk Ibu Bapa</span></div>
+          <div class="cover has-img" aria-hidden="true"><small>E-Book &amp; Penulisan</small><img src="assets/cover-ai-untuk-ibu-bapa.webp" alt="" width="505" height="720" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <h3>AI untuk Ibu Bapa</h3>
+            <p class="price">USD 3</p>
             <div class="actions"><a class="btn btn-primary" href="https://share.google/DXoMxG3HETTp0oMc2" target="_blank" rel="noopener">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSggc5gcn/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
         <article class="product-card">
-          <div class="cover" aria-hidden="true"><small>Nasyid &amp; Muzik Islamik</small><span>Reflections of Iman</span></div>
+          <div class="cover has-img" aria-hidden="true"><small>Nasyid &amp; Muzik Islamik</small><img src="assets/cover-reflections-of-iman.webp" alt="" width="489" height="439" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <h3>Reflections of Iman</h3>
             <p>Koleksi 17 nasyid dalam bahasa Melayu dan bahasa Inggeris.</p>
             <p class="contents">Lagu MP3</p>
+            <p class="price">RM9.90 <span>+ RM1 caj admin</span></p>
             <div class="actions"><a class="btn btn-primary" href="https://share.google/KPQwG0jvY4BSi8Lgw" target="_blank" rel="noopener">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSggvkHRj/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
         <article class="product-card">
-          <div class="cover" aria-hidden="true"><small>Lagu Pendidikan</small><span>Jadual Berkala</span></div>
+          <div class="cover has-img" aria-hidden="true"><small>Lagu Pendidikan</small><img src="assets/cover-jadual-berkala.webp" alt="" width="720" height="397" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <h3>Jadual Berkala</h3>
             <p>Lagu pembelajaran untuk membantu pelajar mengingati unsur-unsur dalam Jadual Berkala.</p>
             <p class="contents">Lagu MP3 · Video berserta lirik · Lirik PDF · Kuiz · Crossword puzzle · Panduan guru dan ibu bapa</p>
+            <p class="price">RM17</p>
             <div class="actions"><a class="btn btn-primary" href="https://tr.ee/y7mQv4Ff-M" target="_blank" rel="noopener">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSgpvg2hk/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
         <article class="product-card">
-          <div class="cover" aria-hidden="true"><small>Lagu Pendidikan</small><span>English Tenses</span></div>
+          <div class="cover has-img" aria-hidden="true"><small>Lagu Pendidikan</small><img src="assets/cover-english-tenses.webp" alt="" width="416" height="625" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <h3>English Tenses</h3>
             <p>Lagu pembelajaran Bahasa Inggeris untuk pelajar Form 1 dan Form 2.</p>
             <p class="contents">Lagu MP3 · Lirik PDF · Latihan · Jawapan · Panduan guru dan ibu bapa</p>
+            <p class="price">RM25</p>
             <div class="actions"><a class="btn btn-primary" href="https://tr.ee/mAeNR0Hcyd" target="_blank" rel="noopener">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSgpcLPgP/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
         <article class="product-card">
-          <div class="cover" aria-hidden="true"><small>Mnemonik Islamik</small><span>HAWAU</span></div>
+          <div class="cover has-img" aria-hidden="true"><small>Mnemonik Islamik</small><img src="assets/cover-hawau.webp" alt="" width="720" height="719" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <h3>HAWAU</h3>
             <p>Hidayah Akan Wujud Apabila Usaha.</p>
+            <p class="price">RM4.90</p>
             <div class="actions"><a class="btn btn-primary" href="https://toyyibpay.com/package-digital-hawau" target="_blank" rel="noopener">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSp9oQbd6/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
@@ -120,6 +130,7 @@
             <h3>Wallpaper Islamik</h3>
             <p>Mnemonik Islamik, kata-kata peringatan, motivasi, ilustrasi dan pendidikan.</p>
             <p class="contents">8 digital wallpaper</p>
+            <p class="price">RM5</p>
             <div class="actions"><a class="btn btn-primary" href="https://tr.ee/F82cRtJrG6" target="_blank" rel="noopener">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSgpcjQMG/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
