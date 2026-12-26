@@ -207,9 +207,11 @@ const translations = {
 /* Labels for the header controls (not part of page copy). */
 const ui = {
   ms: { menuOpen: "Buka menu", menuClose: "Tutup menu", zoom: "Besarkan gambar", close: "Tutup",
-        introLabel: "Video pengenalan", introSoundOn: "Buka bunyi", introSoundOff: "Tutup bunyi", introSkip: "Langkau", introPlay: "Main video" },
+        introLabel: "Video pengenalan", introSoundOn: "Buka bunyi", introSoundOff: "Tutup bunyi", introSkip: "Langkau", introPlay: "Main video",
+        introEnter: "Masuk", introGateNote: "Video pengenalan, dengan bunyi" },
   en: { menuOpen: "Open menu", menuClose: "Close menu", zoom: "Enlarge picture", close: "Close",
-        introLabel: "Introduction video", introSoundOn: "Sound on", introSoundOff: "Sound off", introSkip: "Skip", introPlay: "Play video" }
+        introLabel: "Introduction video", introSoundOn: "Sound on", introSoundOff: "Sound off", introSkip: "Skip", introPlay: "Play video",
+        introEnter: "Enter", introGateNote: "Introduction video, with sound" }
 };
 
 const STORAGE_KEY = "hh-language";
@@ -354,15 +356,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------- Opening intro ----------
-     Plays once per visit (per browser tab) when the page first opens.
-     Video starts muted, because browsers block autoplay with sound;
-     the visitor can turn the sound on or skip. Reduced-motion users skip it. */
+     Shows once per visit (per browser tab) when the page first opens.
+     It opens on an entry screen: browsers block video sound until the
+     visitor presses something, so one press on "Masuk" starts the video
+     with sound. The visitor can also skip. Reduced-motion users skip it. */
   const intro = document.getElementById("intro");
   const introVideo = document.getElementById("introVideo");
   const introSound = document.getElementById("introSound");
   const introSkip = document.getElementById("introSkip");
   const introPlay = document.getElementById("introPlay");
   const introBar = document.getElementById("introBar");
+  const introEnter = document.getElementById("introEnter");
   const INTRO_KEY = "hh-intro-seen";
 
   function updateIntroLabels() {
@@ -371,6 +375,8 @@ document.addEventListener("DOMContentLoaded", () => {
     introSound.textContent = introVideo.muted ? ui[lang].introSoundOn : ui[lang].introSoundOff;
     introSkip.textContent = ui[lang].introSkip;
     introPlay.textContent = ui[lang].introPlay;
+    document.getElementById("introEnterText").textContent = ui[lang].introEnter;
+    document.getElementById("introGateNote").textContent = ui[lang].introGateNote;
   }
 
   function introSeen() {
@@ -397,6 +403,15 @@ document.addEventListener("DOMContentLoaded", () => {
     intro.classList.remove("is-done");
     document.body.classList.add("intro-on");
     introBar.style.width = "0";
+    intro.dataset.stage = "gate";
+    introVideo.preload = "auto";
+    introEnter.focus();
+  }
+
+  function enterIntro() {
+    intro.dataset.stage = "play";
+    introVideo.muted = false;
+    updateIntroLabels();
     playIntroVideo();
   }
 
@@ -413,6 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     introSkip.addEventListener("click", closeIntro);
     introPlay.addEventListener("click", playIntroVideo);
+    introEnter.addEventListener("click", enterIntro);
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeIntro(); });
     if (reduceMotion || introSeen()) {
       intro.classList.add("is-done");

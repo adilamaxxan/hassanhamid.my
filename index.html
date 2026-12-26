@@ -24,9 +24,9 @@
   <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Langkau ke kandungan</a>
@@ -36,6 +36,24 @@
     <video class="intro-video-full" id="introVideo" muted playsinline preload="metadata" poster="assets/hassan-intro-poster.jpg">
       <source src="assets/hassan-intro.mp4" type="video/mp4">
     </video>
+
+    <!-- Entry screen: one press starts the intro video with sound (browsers block sound before a press) -->
+    <div class="intro-gate" id="introGate">
+      <div class="intro-gate-photo" aria-hidden="true">
+        <picture>
+          <source srcset="assets/hassan-creative-studio.webp" type="image/webp">
+          <img src="assets/hassan-creative-studio.png" alt="" width="1024" height="1536">
+        </picture>
+      </div>
+      <div class="intro-gate-copy">
+        <p class="eyebrow">HASSAN HAMID</p>
+        <button class="intro-enter" id="introEnter" type="button">
+          <span class="intro-enter-icon" aria-hidden="true">▶</span>
+          <span id="introEnterText">Masuk</span>
+        </button>
+        <p class="intro-gate-note" id="introGateNote">Video pengenalan, dengan bunyi</p>
+      </div>
+    </div>
 
     <button class="intro-play" id="introPlay" type="button" hidden>Main video</button>
     <div class="intro-controls">
