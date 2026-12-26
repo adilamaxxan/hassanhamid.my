@@ -356,7 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------- Opening intro ----------
-     Shows once per visit (per browser tab) when the page first opens.
+     Shows every time the home page opens.
      It opens on an entry screen: browsers block video sound until the
      visitor presses something, so one press on "Masuk" starts the video
      with sound. The visitor can also skip. Reduced-motion users skip it. */
@@ -367,7 +367,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const introPlay = document.getElementById("introPlay");
   const introBar = document.getElementById("introBar");
   const introEnter = document.getElementById("introEnter");
-  const INTRO_KEY = "hh-intro-seen";
 
   function updateIntroLabels() {
     if (!intro) return;
@@ -379,16 +378,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("introGateNote").textContent = ui[lang].introGateNote;
   }
 
-  function introSeen() {
-    try { return sessionStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return false; }
-  }
-
   function closeIntro() {
     if (!intro || intro.classList.contains("is-done")) return;
     introVideo.pause();
     intro.classList.add("is-done");
     document.body.classList.remove("intro-on");
-    try { sessionStorage.setItem(INTRO_KEY, "1"); } catch (e) { /* ignore */ }
   }
 
   function playIntroVideo() {
@@ -430,9 +424,15 @@ document.addEventListener("DOMContentLoaded", () => {
     introPlay.addEventListener("click", playIntroVideo);
     introEnter.addEventListener("click", enterIntro);
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeIntro(); });
-    if (reduceMotion || introSeen()) {
+    /* Phones held upright get the tall version of the intro video, so it fills the screen */
+    if (window.matchMedia("(max-aspect-ratio: 4/5)").matches && introVideo.dataset.portraitSrc) {
+      introVideo.querySelector("source").src = introVideo.dataset.portraitSrc;
+      introVideo.poster = introVideo.dataset.portraitPoster;
+      introVideo.load();
+    }
+    if (reduceMotion) {
       intro.classList.add("is-done");
-      intro.style.display = "none"; /* hide at once, no fade on return visits */
+      intro.style.display = "none"; /* hide at once, no fade */
       introVideo.preload = "none";
     } else {
       startIntro();
