@@ -79,7 +79,32 @@ const translations = {
 
     labelContact: "CONTACT", contactTitle: "Have an idea worth exploring?",
     contactText: "Website ini dibina sebagai ruang untuk karya, projek, refleksi dan produk Hassan Hamid.",
-    footerText: "Ideas · Creativity · Purpose"
+    footerText: "Ideas · Creativity · Purpose",
+
+    /* Karya page */
+    kLabel: "KARYA &amp; PRODUK",
+    kTitle: "Koleksi karya Hassan Hamid.",
+    kIntro: "Klik pada mana-mana pautan untuk melihat atau mendapatkan produk.",
+    kCatBook: "E-Book &amp; Penulisan",
+    kCatNasyid: "Nasyid &amp; Muzik Islamik",
+    kCatEdu: "Lagu Pendidikan",
+    kCatMnemonic: "Mnemonik Islamik",
+    kCatWallpaper: "Wallpaper Telefon",
+    kRamblingDesc: "25 cerita pendek dalam bahasa Inggeris.",
+    kGrandDesc: "Sebuah karya berkaitan kasih sayang, keluarga dan hubungan antara generasi.",
+    kImanDesc: "Koleksi 17 nasyid dalam bahasa Melayu dan bahasa Inggeris.",
+    kImanContents: "Lagu MP3",
+    kAdminFee: "+ RM1 caj admin",
+    kJadualDesc: "Lagu pembelajaran untuk membantu pelajar mengingati unsur-unsur dalam Jadual Berkala.",
+    kJadualContents: "Lagu MP3 · Video berserta lirik · Lirik PDF · Kuiz · Crossword puzzle · Panduan guru dan ibu bapa",
+    kTensesDesc: "Lagu pembelajaran Bahasa Inggeris untuk pelajar Form 1 dan Form 2.",
+    kTensesContents: "Lagu MP3 · Lirik PDF · Latihan · Jawapan · Panduan guru dan ibu bapa",
+    kWallDesc: "Mnemonik Islamik, kata-kata peringatan, motivasi, ilustrasi dan pendidikan.",
+    kWallContents: "8 digital wallpaper",
+    kHelpTitle: "Hubungi Saya",
+    kHelpText: "Jika anda berminat untuk mendapatkan produk, membuat tempahan pukal, menjadi pengedar atau berbincang mengenai projek khas, sila hubungi saya.",
+    kGet: "Dapatkan",
+    kEmailMe: "Email Saya"
   },
 
   en: {
@@ -150,7 +175,32 @@ const translations = {
 
     labelContact: "CONTACT", contactTitle: "Have an idea worth exploring?",
     contactText: "This website is a space for Hassan Hamid’s works, projects, reflections and products.",
-    footerText: "Ideas · Creativity · Purpose"
+    footerText: "Ideas · Creativity · Purpose",
+
+    /* Karya page */
+    kLabel: "WORKS &amp; PRODUCTS",
+    kTitle: "The works of Hassan Hamid.",
+    kIntro: "Click any link to view or get a product.",
+    kCatBook: "E-Books &amp; Writing",
+    kCatNasyid: "Nasheed &amp; Islamic Music",
+    kCatEdu: "Educational Songs",
+    kCatMnemonic: "Islamic Mnemonics",
+    kCatWallpaper: "Phone Wallpapers",
+    kRamblingDesc: "25 short stories in English.",
+    kGrandDesc: "A work about love, family and the bond between generations.",
+    kImanDesc: "A collection of 17 nasheeds in Malay and English.",
+    kImanContents: "MP3 songs",
+    kAdminFee: "+ RM1 admin fee",
+    kJadualDesc: "A learning song to help students remember the elements of the Periodic Table.",
+    kJadualContents: "MP3 song · Lyric video · Lyrics PDF · Quiz · Crossword puzzle · Teacher and parent guide",
+    kTensesDesc: "An English learning song for Form 1 and Form 2 students.",
+    kTensesContents: "MP3 song · Lyrics PDF · Exercises · Answers · Teacher and parent guide",
+    kWallDesc: "Islamic mnemonics, reminders, motivation, illustration and education.",
+    kWallContents: "8 digital wallpapers",
+    kHelpTitle: "Contact Me",
+    kHelpText: "If you would like to get a product, place a bulk order, become a reseller or discuss a special project, please get in touch.",
+    kGet: "Get it",
+    kEmailMe: "Email Me"
   }
 };
 
