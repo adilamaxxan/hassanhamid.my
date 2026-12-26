@@ -365,6 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeIntro(); });
     if (reduceMotion || introSeen()) {
       intro.classList.add("is-done");
+      intro.style.display = "none"; /* hide at once, no fade on return visits */
       introVideo.preload = "none";
     } else {
       startIntro();
