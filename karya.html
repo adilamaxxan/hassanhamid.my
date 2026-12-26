@@ -7,9 +7,9 @@
   <meta name="description" content="Koleksi karya dan produk Hassan Hamid: e-book, nasyid, lagu pendidikan, mnemonik dan wallpaper.">
   <link rel="canonical" href="https://hassanhamid.my/karya.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=6" defer></script>
   <style>
     .shop { padding-top: 150px; min-height: 100vh; }
     .shop h1 { font: 400 clamp(38px, 4.7vw, 68px)/1.05 var(--serif); margin: 0 0 14px; }
@@ -50,7 +50,10 @@
       <a href="index.html#contact" data-i18n="navContact">Contact</a>
     </nav>
     <div class="header-actions">
-      <button class="lang" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Bahasa / Language">
+        <button class="lang-opt" type="button" data-lang="ms" lang="ms" aria-pressed="true" title="Bahasa Melayu">BM</button>
+        <button class="lang-opt" type="button" data-lang="en" lang="en" aria-pressed="false" title="English">ENG</button>
+      </div>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span>
       </button>

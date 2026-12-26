@@ -24,9 +24,9 @@
   <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Langkau ke kandungan</a>
@@ -59,7 +59,10 @@
       <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
     <div class="header-actions">
-      <button class="lang" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Bahasa / Language">
+        <button class="lang-opt" type="button" data-lang="ms" lang="ms" aria-pressed="true" title="Bahasa Melayu">BM</button>
+        <button class="lang-opt" type="button" data-lang="en" lang="en" aria-pressed="false" title="English">ENG</button>
+      </div>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -110,7 +113,7 @@
     <section class="section intro-video reveal" id="video" aria-labelledby="video-title">
       <p class="section-label" data-i18n="labelVideo">VIDEO PENGENALAN</p>
       <h2 id="video-title" data-i18n="videoTitle">Satu idea, pelbagai karya.</h2>
-      <video controls preload="none" playsinline width="1920" height="1080" poster="assets/hassan-intro-poster.jpg" aria-labelledby="video-title">
+      <video id="sectionVideo" controls muted preload="none" playsinline width="1920" height="1080" poster="assets/hassan-intro-poster.jpg" aria-labelledby="video-title">
         <source src="assets/hassan-intro.mp4" type="video/mp4">
         <a href="assets/hassan-intro.mp4" data-i18n="videoFallback">Muat turun video</a>
       </video>
@@ -247,7 +250,13 @@
           <p class="eyebrow">FROM DIGITAL TO SOMETHING YOU CAN HOLD</p>
           <h2 id="store-title" data-i18n="storeTitle">A message can live on paper, on a screen — or in your hands.</h2>
           <p data-i18n="storeText">Karya digital boleh dikembangkan menjadi wallpaper, magnet, mousepad, keychain, sticker, mug, T-shirt, poster dan cenderamata.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="karya.html" data-i18n="storeAll">Lihat semua karya &amp; produk</a></div>
+          <a class="store-cta" href="karya.html">
+            <span class="store-cta-text">
+              <strong data-i18n="storeAll">Lihat &amp; beli produk</strong>
+              <small data-i18n="storeCtaNote">E-book, lagu &amp; wallpaper, dengan harga dan cara dapatkan</small>
+            </span>
+            <span class="store-cta-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
         <dl class="store-list">
           <div><dt>DIGITAL</dt><dd>Wallpaper · E-books · Lyrics · Digital Art</dd></div>

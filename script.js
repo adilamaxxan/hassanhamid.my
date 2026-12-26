@@ -12,7 +12,8 @@
 
 const translations = {
   ms: {
-    storeAll: "Lihat semua karya &amp; produk",
+    storeAll: "Lihat &amp; beli produk",
+    storeCtaNote: "E-book, lagu &amp; wallpaper, dengan harga dan cara dapatkan",
     labelVideo: "VIDEO PENGENALAN",
     videoTitle: "Satu idea, pelbagai karya.",
     videoFallback: "Muat turun video",
@@ -82,7 +83,8 @@ const translations = {
   },
 
   en: {
-    storeAll: "See all works &amp; products",
+    storeAll: "View &amp; buy products",
+    storeCtaNote: "E-books, songs &amp; wallpapers, with prices and how to get them",
     labelVideo: "INTRODUCTION VIDEO",
     videoTitle: "One idea, many works.",
     videoFallback: "Download the video",
@@ -154,9 +156,9 @@ const translations = {
 
 /* Labels for the header controls (not part of page copy). */
 const ui = {
-  ms: { toggleText: "EN", toggleLabel: "Switch to English", menuOpen: "Buka menu", menuClose: "Tutup menu", zoom: "Besarkan gambar", close: "Tutup",
+  ms: { menuOpen: "Buka menu", menuClose: "Tutup menu", zoom: "Besarkan gambar", close: "Tutup",
         introLabel: "Video pengenalan", introSoundOn: "Buka bunyi", introSoundOff: "Tutup bunyi", introSkip: "Langkau", introPlay: "Main video" },
-  en: { toggleText: "BM", toggleLabel: "Tukar ke Bahasa Melayu", menuOpen: "Open menu", menuClose: "Close menu", zoom: "Enlarge picture", close: "Close",
+  en: { menuOpen: "Open menu", menuClose: "Close menu", zoom: "Enlarge picture", close: "Close",
         introLabel: "Introduction video", introSoundOn: "Sound on", introSoundOff: "Sound off", introSkip: "Skip", introPlay: "Play video" }
 };
 
@@ -179,7 +181,7 @@ function storeLang(value) {
 let lang = readStoredLang();
 
 document.addEventListener("DOMContentLoaded", () => {
-  const langToggle = document.getElementById("langToggle");
+  const langButtons = document.querySelectorAll(".lang-opt");
   const menuToggle = document.getElementById("menuToggle");
   const nav = document.getElementById("site-nav");
 
@@ -197,19 +199,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (value !== undefined) el.alt = value;
     });
 
-    langToggle.textContent = ui[lang].toggleText;
-    langToggle.setAttribute("aria-label", ui[lang].toggleLabel);
-    langToggle.title = ui[lang].toggleLabel;
+    langButtons.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang)));
     updateMenuLabel();
     updateViewerLabels();
     updateIntroLabels();
     storeLang(lang);
   }
 
-  langToggle.addEventListener("click", () => {
-    lang = lang === "ms" ? "en" : "ms";
+  langButtons.forEach(btn => btn.addEventListener("click", () => {
+    if (btn.dataset.lang === lang) return;
+    lang = btn.dataset.lang;
     applyLanguage();
-  });
+  }));
 
   /* ---------- Mobile menu ---------- */
   const mobileQuery = window.matchMedia("(max-width: 900px)");
@@ -370,6 +371,34 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       startIntro();
     }
+  }
+
+  /* ---------- Intro video section: plays muted while in view ----------
+     Starts when half of the video is on screen and pauses when it leaves.
+     Once the visitor uses the controls (pause, sound), they are in charge. */
+  const sectionVideo = document.getElementById("sectionVideo");
+  if (sectionVideo && "IntersectionObserver" in window &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let userControlled = false;
+    let autoAction = false;
+    const autoRun = fn => { autoAction = true; fn(); setTimeout(() => { autoAction = false; }, 300); };
+    ["pause", "play", "volumechange"].forEach(type => sectionVideo.addEventListener(type, () => {
+      if (!autoAction) userControlled = true;
+    }));
+    const videoObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (!userControlled && sectionVideo.paused) autoRun(() => {
+            sectionVideo.preload = "auto";
+            const p = sectionVideo.play();
+            if (p && p.catch) p.catch(() => {});
+          });
+        } else if (!sectionVideo.paused) {
+          autoRun(() => sectionVideo.pause());
+        }
+      });
+    }, { threshold: .5 });
+    videoObserver.observe(sectionVideo);
   }
 
   /* ---------- Footer year ---------- */
