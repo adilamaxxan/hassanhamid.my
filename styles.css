@@ -265,6 +265,32 @@ body.menu-open { overflow: hidden; }
 .js .stagger { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease, background .25s; }
 .js .stagger.visible { opacity: 1; transform: none; }
 
+/* ---------- Opening intro (plays when the page first opens) ---------- */
+.intro { display: none; }
+.js .intro {
+  display: block; position: fixed; inset: 0; z-index: 100;
+  background: var(--dark); color: #f8f4ec;
+  transition: opacity .9s ease, visibility 0s linear .9s;
+}
+.intro.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+body.intro-on { overflow: hidden; }
+.intro-video-full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--dark); }
+.intro-controls { position: absolute; right: 4vw; bottom: 34px; display: flex; gap: 10px; z-index: 3; }
+.intro-btn, .intro-play {
+  font: 700 11px/1 var(--sans); letter-spacing: .13em; text-transform: uppercase;
+  color: #eee6d7; background: rgba(23, 21, 19, .55); border: 1px solid rgba(255, 255, 255, .3);
+  padding: 13px 19px; min-height: 44px; cursor: pointer; transition: background .25s, color .25s, border-color .25s;
+}
+.intro-btn:hover, .intro-play:hover { background: var(--gold-soft); border-color: var(--gold-soft); color: var(--dark); }
+.intro-play[hidden] { display: none; }
+.intro-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; background: #eee6d7; color: var(--dark); border-color: #eee6d7; }
+.intro-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--lightline); z-index: 3; }
+.intro-progress span { display: block; height: 100%; width: 0; background: var(--gold); }
+
+@media (max-width: 760px) {
+  .intro-controls { right: 50%; transform: translateX(50%); bottom: 26px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal, .js .stagger { opacity: 1; transform: none; transition: none; }

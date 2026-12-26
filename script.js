@@ -154,8 +154,10 @@ const translations = {
 
 /* Labels for the header controls (not part of page copy). */
 const ui = {
-  ms: { toggleText: "EN", toggleLabel: "Switch to English", menuOpen: "Buka menu", menuClose: "Tutup menu", zoom: "Besarkan gambar", close: "Tutup" },
-  en: { toggleText: "BM", toggleLabel: "Tukar ke Bahasa Melayu", menuOpen: "Open menu", menuClose: "Close menu", zoom: "Enlarge picture", close: "Close" }
+  ms: { toggleText: "EN", toggleLabel: "Switch to English", menuOpen: "Buka menu", menuClose: "Tutup menu", zoom: "Besarkan gambar", close: "Tutup",
+        introLabel: "Video pengenalan", introSoundOn: "Buka bunyi", introSoundOff: "Tutup bunyi", introSkip: "Langkau", introPlay: "Main video" },
+  en: { toggleText: "BM", toggleLabel: "Tukar ke Bahasa Melayu", menuOpen: "Open menu", menuClose: "Close menu", zoom: "Enlarge picture", close: "Close",
+        introLabel: "Introduction video", introSoundOn: "Sound on", introSoundOff: "Sound off", introSkip: "Skip", introPlay: "Play video" }
 };
 
 const STORAGE_KEY = "hh-language";
@@ -200,6 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     langToggle.title = ui[lang].toggleLabel;
     updateMenuLabel();
     updateViewerLabels();
+    updateIntroLabels();
     storeLang(lang);
   }
 
@@ -297,6 +300,75 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateViewerLabels() {
     zoomButtons.forEach(({ button, img }) => button.setAttribute("aria-label", ui[lang].zoom + ": " + img.alt));
     if (lightboxClose) lightboxClose.textContent = ui[lang].close;
+  }
+
+  /* ---------- Opening intro ----------
+     Plays once per visit (per browser tab) when the page first opens.
+     Video starts muted, because browsers block autoplay with sound;
+     the visitor can turn the sound on or skip. Reduced-motion users skip it. */
+  const intro = document.getElementById("intro");
+  const introVideo = document.getElementById("introVideo");
+  const introSound = document.getElementById("introSound");
+  const introSkip = document.getElementById("introSkip");
+  const introPlay = document.getElementById("introPlay");
+  const introBar = document.getElementById("introBar");
+  const INTRO_KEY = "hh-intro-seen";
+
+  function updateIntroLabels() {
+    if (!intro) return;
+    intro.setAttribute("aria-label", ui[lang].introLabel);
+    introSound.textContent = introVideo.muted ? ui[lang].introSoundOn : ui[lang].introSoundOff;
+    introSkip.textContent = ui[lang].introSkip;
+    introPlay.textContent = ui[lang].introPlay;
+  }
+
+  function introSeen() {
+    try { return sessionStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return false; }
+  }
+
+  function closeIntro() {
+    if (!intro || intro.classList.contains("is-done")) return;
+    introVideo.pause();
+    intro.classList.add("is-done");
+    document.body.classList.remove("intro-on");
+    try { sessionStorage.setItem(INTRO_KEY, "1"); } catch (e) { /* ignore */ }
+  }
+
+  function playIntroVideo() {
+    introPlay.hidden = true;
+    introVideo.currentTime = 0;
+    const playing = introVideo.play();
+    if (playing && playing.catch) playing.catch(() => { introPlay.hidden = false; });
+  }
+
+  function startIntro() {
+    if (!intro) return;
+    intro.classList.remove("is-done");
+    document.body.classList.add("intro-on");
+    introBar.style.width = "0";
+    playIntroVideo();
+  }
+
+  if (intro) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    introVideo.addEventListener("timeupdate", () => {
+      if (introVideo.duration) introBar.style.width = introVideo.currentTime / introVideo.duration * 100 + "%";
+    });
+    introVideo.addEventListener("ended", closeIntro);
+    introSound.addEventListener("click", () => {
+      introVideo.muted = !introVideo.muted;
+      if (introVideo.paused) playIntroVideo();
+      updateIntroLabels();
+    });
+    introSkip.addEventListener("click", closeIntro);
+    introPlay.addEventListener("click", playIntroVideo);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeIntro(); });
+    if (reduceMotion || introSeen()) {
+      intro.classList.add("is-done");
+      introVideo.preload = "none";
+    } else {
+      startIntro();
+    }
   }
 
   /* ---------- Footer year ---------- */

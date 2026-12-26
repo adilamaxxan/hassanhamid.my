@@ -24,12 +24,26 @@
   <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Langkau ke kandungan</a>
+
+  <!-- ============ OPENING INTRO (plays when the page first opens) ============ -->
+  <div class="intro" id="intro" role="region" aria-label="Video pengenalan">
+    <video class="intro-video-full" id="introVideo" muted playsinline preload="metadata" poster="assets/hassan-intro-poster.jpg">
+      <source src="assets/hassan-intro.mp4" type="video/mp4">
+    </video>
+
+    <button class="intro-play" id="introPlay" type="button" hidden>Main video</button>
+    <div class="intro-controls">
+      <button class="intro-btn" id="introSound" type="button">Buka bunyi</button>
+      <button class="intro-btn" id="introSkip" type="button">Langkau</button>
+    </div>
+    <div class="intro-progress" aria-hidden="true"><span id="introBar"></span></div>
+  </div>
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Hassan Hamid — Home">
