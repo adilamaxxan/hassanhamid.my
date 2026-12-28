@@ -7,32 +7,51 @@
   <meta name="description" content="Koleksi karya dan produk Hassan Hamid: e-book, nasyid, lagu pendidikan, mnemonik dan wallpaper.">
   <link rel="canonical" href="https://hassanhamid.my/karya.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=17">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="script.js?v=10" defer></script>
+  <script src="script.js?v=16" defer></script>
   <style>
-    .shop { padding-top: 150px; min-height: 100vh; }
+    .shop { padding: 0; background: var(--bg); color: var(--ink); min-height: 100vh; }
+    .shop-top { background: radial-gradient(circle at 50% 0, #4a3b22, var(--dark) 70%); color: #fff; text-align: center; padding: 140px 6vw 44px; }
+    .shop-top .section-label { margin-bottom: 18px; color: #ecd9a8; }
     .shop h1 { font: 400 clamp(38px, 4.7vw, 68px)/1.05 var(--serif); margin: 0 0 14px; }
-    .shop > p { color: #bdb5aa; max-width: 620px; }
-    .cat { font: 400 30px var(--serif); margin: 60px 0 20px; color: var(--gold-soft); }
-    .shop .product-grid { margin-top: 45px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
-    .cover { aspect-ratio: 4 / 3; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 28px; text-align: center; background: linear-gradient(150deg, #2b261f, #15130f); border-bottom: 1px solid var(--lightline); }
-    .cover small { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-    .cover span { font: 400 28px/1.15 var(--serif); }
-    .cover:not(.has-img) { outline: 1px solid rgba(179, 154, 104, .3); outline-offset: -14px; }
+    .shop-top > p { color: #e5dccb; font-size: 18px; margin: 0 auto; max-width: 620px; }
+    .shop-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+    .shop-filters button { font: 700 14px var(--sans); color: #fff; background: transparent; border: 2px solid rgba(236, 217, 168, .55); border-radius: 999px; padding: 11px 20px; cursor: pointer; transition: background .2s, color .2s, translate .2s; }
+    .shop-filters button:hover { translate: 0 -3px; border-color: #ecd9a8; }
+    .shop-filters button[aria-pressed="true"] { background: #ecd9a8; border-color: #ecd9a8; color: var(--dark); }
+    .shop .product-grid { max-width: 1080px; margin: 0 auto; padding: 36px 24px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .shop .product-card { flex: 0 1 250px; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 0; border-radius: 22px; box-shadow: 0 10px 28px rgba(25, 23, 20, .12); }
+    .shop .product-card[hidden] { display: none; }
+    .shop .product-card, .js .shop .product-card.stagger { transition: opacity .6s ease, transform .6s ease, translate .25s ease, box-shadow .25s; }
+    .js .shop .product-card.stagger:not(.visible) { transform: scale(1.08); }
+    .shop .product-card:hover { translate: 0 -10px; box-shadow: 0 26px 46px rgba(25, 23, 20, .26); }
+    [data-cat="kCatBook"] { --c: #8c2f22; } [data-cat="kCatNasyid"] { --c: #14463c; } [data-cat="kCatEdu"] { --c: #1f3a5f; } [data-cat="kCatMnemonic"] { --c: #5a3566; } [data-cat="kCatWallpaper"] { --c: #1f5f66; }
+    .cover { height: 200px; display: flex; align-items: center; justify-content: center; padding: 28px; text-align: center; color: #fff; background: linear-gradient(145deg, var(--c), color-mix(in srgb, var(--c) 50%, #000)); border-bottom: 6px solid var(--c); }
+    .cover span { font: 400 22px/1.2 var(--serif); }
     .cover.has-img { position: relative; overflow: hidden; isolation: isolate; padding: 0; }
-    .cover.has-img::before { content: ""; position: absolute; inset: -30px; z-index: -1; background: var(--cover) center / cover no-repeat; filter: blur(22px) brightness(.4) saturate(1.15); }
-    .cover.has-img img { position: absolute; inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .55)); }
-    .product-card-body { flex: 1; }
-    .shop .price { font: 400 21px/1.2 var(--serif); color: var(--gold-soft); margin-top: 8px; }
-    .shop .price span { font: 400 12px var(--sans); color: #bdb5aa; }
-    .shop .contents { color: var(--gold-soft); font-size: 12px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
-    .product-card-body .actions a { margin: 0; }
-    .product-card-body .actions .btn-primary { border-bottom: 1px solid #eee6d7; color: #1b1815; }
-    .product-card-body .actions .btn-ghost { border: 1px solid rgba(255,255,255,.3); }
-    .help { margin-top: 70px; border-top: 1px solid var(--lightline); padding-top: 34px; }
-    .help p { color: #bdb5aa; max-width: 620px; }
+    .cover.has-img::before { content: ""; position: absolute; inset: -30px; z-index: -1; background: var(--cover) center / cover no-repeat; filter: blur(22px) brightness(.55) saturate(1.3); }
+    .cover.has-img img { position: absolute; inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .55)); transition: transform .35s ease; }
+    .product-card:hover .cover img { transform: scale(1.08) rotate(-1.5deg); }
+    .shop .product-card-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 14px 16px 16px; }
+    .shop .product-card-body small { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--c); border-radius: 999px; padding: 5px 12px; }
+    .shop .product-card-body h3 { font: 400 21px/1.2 var(--serif); margin: 10px 0 6px; color: var(--ink); }
+    .shop .product-card-body p { font-size: 14px; line-height: 1.6; color: #4f4941; margin: 0 0 10px; }
+    .shop .product-card-body .contents { font-size: 12px; background: #f3ede1; border-radius: 12px; padding: 10px 14px; }
+    .shop .product-card-body .price { margin-top: auto; padding-top: 6px; font: 700 24px/1.2 var(--serif); color: var(--c); }
+    .shop .price span { font: 400 13px var(--sans); color: #6b645b; }
+    .shop .actions { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; padding-top: 6px; }
+    .shop .product-card-body .actions { margin-top: auto; }
+    .shop .product-card-body .price + .actions { margin-top: 0; }
+    .shop .product-card-body .actions a { flex: 1; margin: 0; text-align: center; border-radius: 999px; font-size: 13px; }
+    .shop .actions .btn-primary { background: var(--c, var(--dark)); border: 2px solid var(--c, var(--dark)); color: #fff; }
+    .shop .actions .btn-ghost { border: 2px solid var(--c, var(--dark)); color: var(--c, var(--dark)); }
+    .shop .actions a:hover { filter: brightness(1.2); }
+    .help { max-width: 900px; margin: 0 auto; padding: 70px 24px 80px; text-align: center; }
+    .cat { font: 400 32px var(--serif); margin: 0 0 10px; }
+    .help p { color: #4f4941; }
+    .help .actions { justify-content: center; }
+    .help .actions a { min-width: 180px; text-align: center; border-radius: 999px; }
   </style>
 </head>
 <body>
@@ -60,12 +79,22 @@
     </div>
   </header>
   <main id="main">
-    <div class="section-dark shop">
+    <div class="shop">
+      <div class="shop-top">
       <p class="section-label" data-i18n="kLabel">KARYA &amp; PRODUK</p>
       <h1 data-i18n="kTitle">Koleksi karya Hassan Hamid.</h1>
       <p data-i18n="kIntro">Klik pada mana-mana pautan untuk melihat atau mendapatkan produk.</p>
+      <div class="shop-filters" role="group" aria-label="Kategori">
+          <button type="button" data-filter="kAll" data-i18n="kAll" aria-pressed="true">Semua</button>
+          <button type="button" data-filter="kCatBook" data-i18n="kCatBook" aria-pressed="false">E-Book &amp; Penulisan</button>
+          <button type="button" data-filter="kCatNasyid" data-i18n="kCatNasyid" aria-pressed="false">Nasyid &amp; Muzik Islamik</button>
+          <button type="button" data-filter="kCatEdu" data-i18n="kCatEdu" aria-pressed="false">Lagu Pendidikan</button>
+          <button type="button" data-filter="kCatMnemonic" data-i18n="kCatMnemonic" aria-pressed="false">Mnemonik Islamik</button>
+          <button type="button" data-filter="kCatWallpaper" data-i18n="kCatWallpaper" aria-pressed="false">Wallpaper Telefon</button>
+        </div>
+      </div>
       <div class="product-grid">
-        <article class="product-card">
+        <article class="product-card" id="rambling-nonsense" data-cat="kCatBook">
           <div class="cover has-img" style="--cover: url('assets/cover-rambling-nonsense.webp')" aria-hidden="true"><img src="assets/cover-rambling-nonsense.webp" alt="" width="656" height="720" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <small data-i18n="kCatBook">E-Book &amp; Penulisan</small>
@@ -75,7 +104,7 @@
             <div class="actions"><a class="btn btn-primary" href="http://hassanabdulhamid.bandcamp.com/follow_me" target="_blank" rel="noopener" data-i18n="kGet">Dapatkan</a></div>
           </div>
         </article>
-        <article class="product-card">
+        <article class="product-card" data-cat="kCatBook">
           <div class="cover" aria-hidden="true"><span>For the Love of Our Grandchildren</span></div>
           <div class="product-card-body">
             <small data-i18n="kCatBook">E-Book &amp; Penulisan</small>
@@ -84,7 +113,7 @@
             <div class="actions"><a class="btn btn-primary" href="mailto:tokbabah007@gmail.com?subject=Minat%3A%20For%20the%20Love%20of%20Our%20Grandchildren" data-i18n="kEmailMe">Email Saya</a></div>
           </div>
         </article>
-        <article class="product-card">
+        <article class="product-card" id="ai-untuk-ibu-bapa" data-cat="kCatBook">
           <div class="cover has-img" style="--cover: url('assets/cover-ai-untuk-ibu-bapa.webp')" aria-hidden="true"><img src="assets/cover-ai-untuk-ibu-bapa.webp" alt="" width="505" height="720" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <small data-i18n="kCatBook">E-Book &amp; Penulisan</small>
@@ -93,7 +122,7 @@
             <div class="actions"><a class="btn btn-primary" href="https://share.google/DXoMxG3HETTp0oMc2" target="_blank" rel="noopener" data-i18n="kGet">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSggc5gcn/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
-        <article class="product-card">
+        <article class="product-card" id="reflections-of-iman" data-cat="kCatNasyid">
           <div class="cover has-img" style="--cover: url('assets/cover-reflections-of-iman.webp')" aria-hidden="true"><img src="assets/cover-reflections-of-iman.webp" alt="" width="489" height="439" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <small data-i18n="kCatNasyid">Nasyid &amp; Muzik Islamik</small>
@@ -104,7 +133,7 @@
             <div class="actions"><a class="btn btn-primary" href="https://share.google/KPQwG0jvY4BSi8Lgw" target="_blank" rel="noopener" data-i18n="kGet">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSggvkHRj/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
-        <article class="product-card">
+        <article class="product-card" id="jadual-berkala" data-cat="kCatEdu">
           <div class="cover has-img" style="--cover: url('assets/cover-jadual-berkala.webp')" aria-hidden="true"><img src="assets/cover-jadual-berkala.webp" alt="" width="720" height="397" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <small data-i18n="kCatEdu">Lagu Pendidikan</small>
@@ -115,7 +144,7 @@
             <div class="actions"><a class="btn btn-primary" href="https://tr.ee/y7mQv4Ff-M" target="_blank" rel="noopener" data-i18n="kGet">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSgpvg2hk/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
-        <article class="product-card">
+        <article class="product-card" id="english-tenses" data-cat="kCatEdu">
           <div class="cover has-img" style="--cover: url('assets/cover-english-tenses.webp')" aria-hidden="true"><img src="assets/cover-english-tenses.webp" alt="" width="416" height="625" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <small data-i18n="kCatEdu">Lagu Pendidikan</small>
@@ -126,7 +155,7 @@
             <div class="actions"><a class="btn btn-primary" href="https://tr.ee/mAeNR0Hcyd" target="_blank" rel="noopener" data-i18n="kGet">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSgpcLPgP/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
-        <article class="product-card">
+        <article class="product-card" id="hawau" data-cat="kCatMnemonic">
           <div class="cover has-img" style="--cover: url('assets/cover-hawau.webp')" aria-hidden="true"><img src="assets/cover-hawau.webp" alt="" width="720" height="719" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <small data-i18n="kCatMnemonic">Mnemonik Islamik</small>
@@ -136,7 +165,7 @@
             <div class="actions"><a class="btn btn-primary" href="https://toyyibpay.com/package-digital-hawau" target="_blank" rel="noopener" data-i18n="kGet">Dapatkan</a><a class="btn btn-ghost" href="https://vt.tiktok.com/ZSp9oQbd6/" target="_blank" rel="noopener">Preview</a></div>
           </div>
         </article>
-        <article class="product-card">
+        <article class="product-card" data-cat="kCatWallpaper">
           <div class="cover" aria-hidden="true"><span>Wallpaper Islamik</span></div>
           <div class="product-card-body">
             <small data-i18n="kCatWallpaper">Wallpaper Telefon</small>

@@ -57,6 +57,11 @@ const translations = {
     w14: "Daripada Idea kepada Produk", w14p: "Idea → tulisan → lagu → video → ilustrasi → wallpaper → produk",
     w15: "Misi di Hujung Usia", w15p: "Menggunakan masa, pengalaman dan teknologi untuk menghasilkan sesuatu yang bermanfaat.",
     viewProject: "Lihat projek",
+    viewProduct: "Lihat produk",
+    storeInside: "Apa ada di dalam? Klik mana-mana produk.",
+    ctAsk: "Nak tanya pasal apa? Klik untuk terus WhatsApp.", ctEbook: "E-book", ctSongs: "Nasyid & lagu", ctWall: "Wallpaper", ctHawau: "Mnemonik HAWAU", ctGifts: "Cenderamata", ctIdea: "Idea atau projek",
+    kAll: "Semua",
+    rfPause: "Berhenti seketika", rfListen: "Dengar", rfRead: "Baca", rfReflect: "Renungkan", rfSurah: "Kajian surah", rfTheme: "Tema & pengajaran", rfLyrics: "Lirik", rfNasyid: "Nasyid", rfVoice: "Voice-over", rfVisual: "Video & visual",
 
     labelReflection: "REFLECTIONS",
     reflectionTitle: "Creating supporting content that invites people to pause, listen, read and reflect.",
@@ -153,6 +158,11 @@ const translations = {
     w14: "From Idea to Product", w14p: "Idea → writing → song → video → illustration → wallpaper → product",
     w15: "A Later-Life Mission", w15p: "Using time, experience and technology to create something meaningful.",
     viewProject: "View project",
+    viewProduct: "View products",
+    storeInside: "What's inside? Tap any product.",
+    ctAsk: "What would you like to ask about? Tap to WhatsApp.", ctEbook: "E-books", ctSongs: "Nasyid & songs", ctWall: "Wallpapers", ctHawau: "HAWAU mnemonic", ctGifts: "Souvenirs", ctIdea: "An idea or project",
+    kAll: "All",
+    rfPause: "Pause", rfListen: "Listen", rfRead: "Read", rfReflect: "Reflect", rfSurah: "Surah study", rfTheme: "Theme & lesson", rfLyrics: "Lyrics", rfNasyid: "Nasyid", rfVoice: "Voice-over", rfVisual: "Video & visuals",
 
     labelReflection: "REFLECTIONS",
     reflectionTitle: "Creating supporting content that invites people to pause, listen, read and reflect.",
@@ -499,8 +509,39 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* ---------- Journey: fill the line and light up the milestone being read ---------- */
+  const timeline = document.querySelector(".timeline");
+  if (timeline) {
+    const items = Array.from(timeline.querySelectorAll(".timeline-item"));
+    let queued = false;
+    const paint = () => {
+      queued = false;
+      const line = window.innerHeight * .6;
+      const box = timeline.getBoundingClientRect();
+      timeline.style.setProperty("--progress", Math.min(1, Math.max(0, (line - box.top) / box.height)));
+      let active = null;
+      if (box.bottom > 0) items.forEach(item => { if (item.getBoundingClientRect().top <= line) active = item; });
+      items.forEach(item => item.classList.toggle("active", item === active));
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    paint();
+  }
+
+  /* ---------- Product page: category filter ---------- */
+  const filters = document.querySelectorAll(".shop-filters button");
+  filters.forEach(button => button.addEventListener("click", () => {
+    const wanted = button.dataset.filter;
+    filters.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    document.querySelectorAll(".shop .product-card, .rf-acts li, .rf-flow li").forEach(card => {
+      card.hidden = wanted !== "kAll" && card.dataset.cat !== wanted;
+      card.classList.add("visible");
+    });
+  }));
+
   /* ---------- Reveal on scroll ---------- */
-  document.querySelectorAll(".work-card, .timeline-item").forEach((el, i) => {
+  document.querySelectorAll(".work-card, .timeline-item, .journey-photo, .ct, .ct-chips li, .shop .product-card").forEach((el, i) => {
     el.classList.add("stagger");
     el.style.transitionDelay = (i % 3) * 90 + "ms, " + (i % 3) * 90 + "ms, 0s";
   });
