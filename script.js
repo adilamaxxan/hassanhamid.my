@@ -264,6 +264,35 @@ document.addEventListener("DOMContentLoaded", () => {
     applyLanguage();
   }));
 
+  /* ---------- Menu follows the section being read ---------- */
+  const spy = Array.from(nav.querySelectorAll('a[href^="#"]'))
+    .map(link => ({ link, section: document.getElementById(link.getAttribute("href").slice(1)) }))
+    .filter(item => item.section);
+  let spyQueued = false;
+
+  function markCurrent() {
+    spyQueued = false;
+    const line = window.innerHeight * .4;
+    let current = null;
+    spy.forEach(item => { if (item.section.getBoundingClientRect().top <= line) current = item; });
+    // The last section is short: count it once the page is at the bottom.
+    if (spy.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = spy[spy.length - 1];
+    spy.forEach(item => {
+      if (item === current) item.link.setAttribute("aria-current", "true");
+      else item.link.removeAttribute("aria-current");
+    });
+  }
+
+  function queueSpy() {
+    if (spyQueued) return;
+    spyQueued = true;
+    requestAnimationFrame(markCurrent);
+  }
+
+  window.addEventListener("scroll", queueSpy, { passive: true });
+  window.addEventListener("resize", queueSpy);
+  markCurrent();
+
   /* ---------- Mobile menu ---------- */
   const mobileQuery = window.matchMedia("(max-width: 900px)");
 

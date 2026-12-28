@@ -70,9 +70,16 @@ body.menu-open { overflow: hidden; }
   display: grid; place-items: center;
   font-family: var(--serif); font-size: 11px; letter-spacing: 0; color: var(--gold);
 }
-.nav { display: flex; gap: 26px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
-.nav a { color: var(--gold-soft); padding: 6px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
-.nav a:hover, .nav a:focus-visible { color: #fff; border-bottom-color: var(--gold); }
+.nav { display: flex; gap: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
+.nav a { color: var(--gold-soft); padding: 7px 13px; border: 1px solid transparent; border-radius: 999px; transition: color .2s, background .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.nav a:hover, .nav a:focus-visible { color: #fff; background: rgba(179, 154, 104, .18); border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, .35); }
+.nav a:active { transform: scale(.95); }
+/* The section being read */
+.nav a[aria-current="true"] { color: var(--dark); background: var(--gold); border-color: var(--gold); }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav { gap: 2px; font-size: 11px; letter-spacing: .06em; }
+  .nav a { padding: 6px 8px; }
+}
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .lang-switch { display: flex; border: 1px solid rgba(255, 255, 255, .35); }
 .lang-opt {
@@ -363,7 +370,7 @@ body.intro-on { overflow: hidden; }
     transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
   }
   .nav.open { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease; }
-  .nav a { padding: 16px 0; border-bottom: 1px solid var(--lightline); }
+  .nav a { padding: 16px 12px; border: 0; border-bottom: 1px solid var(--lightline); border-radius: 0; box-shadow: none; transform: none; }
 
   .hero { grid-template-columns: 1fr; padding: 120px 6vw 60px; gap: 45px; }
   .hero-portrait { justify-self: start; max-width: 520px; }
