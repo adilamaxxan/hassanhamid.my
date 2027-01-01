@@ -247,6 +247,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menuToggle");
   const nav = document.getElementById("site-nav");
 
+  /* Filled from data/products.json further down */
+  let products = [];
+  let showProducts = () => {};
+
   /* ---------- Language ---------- */
   function applyLanguage() {
     const dict = translations[lang];
@@ -265,6 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateMenuLabel();
     updateViewerLabels();
     updateIntroLabels();
+    showProducts();
     storeLang(lang);
   }
 
@@ -558,6 +563,114 @@ document.addEventListener("DOMContentLoaded", () => {
     revealEls.forEach(el => observer.observe(el));
   } else {
     revealEls.forEach(el => el.classList.add("visible"));
+  }
+
+  /* ---------- Products: read from data/products.json (edited in Pages CMS) ---------- */
+  const productGrid = document.getElementById("product-grid");
+  const peekList = document.getElementById("peek-list");
+
+  if (productGrid || peekList) {
+    const catKeys = ["kCatBook", "kCatNasyid", "kCatEdu", "kCatMnemonic", "kCatWallpaper"];
+    const text = value => String(value || "").trim();
+    // Only web and email links are allowed
+    const safeLink = value => /^(https?:|mailto:)/i.test(text(value)) ? text(value) : "";
+    const slug = value => text(value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    // textContent only: typed text is never read as HTML
+    const make = (tag, className, content) => {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (content) el.textContent = content;
+      return el;
+    };
+    const picture = (box, source) => {
+      const path = text(source).replace(/^\//, "");
+      box.style.setProperty(box.classList.contains("cover") ? "--cover" : "--img", 'url("' + encodeURI(path) + '")');
+      const img = make("img");
+      img.src = encodeURI(path);
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      box.appendChild(img);
+    };
+    const button = (className, label, href) => {
+      const a = make("a", "btn " + className, label);
+      a.href = href;
+      if (!href.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; }
+      return a;
+    };
+    let jumped = false;
+
+    showProducts = () => {
+      if (!products.length) return;
+      const dict = translations[lang];
+      const plain = key => String(dict[key] || "").replace(/&amp;/g, "&");
+      const pick = (p, field) => text(p[field + (lang === "en" ? "_en" : "_bm")]) || text(p[field + "_bm"]);
+
+      if (productGrid) {
+        const pressed = document.querySelector('.shop-filters button[aria-pressed="true"]');
+        const wanted = pressed ? pressed.dataset.filter : "kAll";
+        productGrid.textContent = "";
+        products.forEach(p => {
+          const cat = catKeys.includes(p.kategori) ? p.kategori : "kCatBook";
+          const card = make("article", "product-card visible");
+          card.id = slug(p.nama);
+          card.dataset.cat = cat;
+          card.hidden = wanted !== "kAll" && cat !== wanted;
+
+          const cover = make("div", "cover");
+          cover.setAttribute("aria-hidden", "true");
+          if (text(p.gambar)) { cover.classList.add("has-img"); picture(cover, p.gambar); }
+          else cover.appendChild(make("span", "", text(p.nama)));
+
+          const body = make("div", "product-card-body");
+          body.append(make("small", "", plain(cat)), make("h3", "", text(p.nama)));
+          if (pick(p, "penerangan")) body.appendChild(make("p", "", pick(p, "penerangan")));
+          if (pick(p, "kandungan")) body.appendChild(make("p", "contents", pick(p, "kandungan")));
+          if (text(p.harga)) {
+            const price = make("p", "price", text(p.harga));
+            if (pick(p, "nota")) price.append(" ", make("span", "", pick(p, "nota")));
+            body.appendChild(price);
+          }
+          const actions = make("div", "actions");
+          const buy = safeLink(p.link_beli) || "mailto:tokbabah007@gmail.com?subject=" + encodeURIComponent("Minat: " + text(p.nama));
+          actions.appendChild(button("btn-primary", buy.startsWith("mailto:") ? plain("kEmailMe") : plain("kGet"), buy));
+          if (safeLink(p.link_preview)) actions.appendChild(button("btn-ghost", "Preview", safeLink(p.link_preview)));
+          body.appendChild(actions);
+
+          card.append(cover, body);
+          productGrid.appendChild(card);
+        });
+      }
+
+      if (peekList) {
+        peekList.textContent = "";
+        products.filter(p => text(p.gambar)).forEach(p => {
+          const a = make("a");
+          a.href = "karya.html#" + slug(p.nama);
+          const pic = make("span", "peek-pic");
+          picture(pic, p.gambar);
+          a.append(pic, make("strong", "", text(p.nama)), make("em", "", text(p.harga)));
+          const item = make("li");
+          item.appendChild(a);
+          peekList.appendChild(item);
+        });
+      }
+
+      // karya.html#product-name: the card only exists now, so jump to it once
+      if (productGrid && !jumped && location.hash) {
+        jumped = true;
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
+      }
+    };
+
+    fetch("data/products.json", { cache: "no-cache" })
+      .then(response => response.ok ? response.json() : Promise.reject(response.status))
+      .then(data => {
+        products = (Array.isArray(data) ? data : []).filter(p => p && text(p.nama) && p.paparkan !== false);
+        showProducts();
+      })
+      .catch(error => console.error("products.json:", error));
   }
 
   applyLanguage();

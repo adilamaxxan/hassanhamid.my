@@ -1,0 +1,35 @@
+# Borang admin Pages CMS (https://app.pagescms.org)
+media:
+  input: assets/uploads
+  output: assets/uploads
+
+content:
+  - name: produk
+    label: Produk
+    type: file
+    path: data/products.json
+    list: true
+    fields:
+      - { name: nama, label: Nama produk, type: string, required: true }
+      - name: kategori
+        label: Kategori
+        type: select
+        required: true
+        options:
+          values:
+            - { value: kCatBook, label: E-Book & Penulisan }
+            - { value: kCatNasyid, label: Nasyid & Muzik Islamik }
+            - { value: kCatEdu, label: Lagu Pendidikan }
+            - { value: kCatMnemonic, label: Mnemonik Islamik }
+            - { value: kCatWallpaper, label: Wallpaper Telefon }
+      - { name: harga, label: "Harga (contoh: RM10)", type: string }
+      - { name: gambar, label: Gambar cover, type: image }
+      - { name: penerangan_bm, label: Penerangan (BM), type: text }
+      - { name: link_beli, label: "Link beli (bermula https://)", type: string }
+      - { name: link_preview, label: Link preview (TikTok, jika ada), type: string }
+      - { name: paparkan, label: Paparkan di website, type: boolean, default: true }
+      - { name: penerangan_en, label: "Penerangan (English, jika ada)", type: text }
+      - { name: kandungan_bm, label: "Kandungan pakej (BM, jika ada)", type: string }
+      - { name: kandungan_en, label: "Kandungan pakej (English, jika ada)", type: string }
+      - { name: nota_bm, label: "Nota harga (BM, jika ada)", type: string }
+      - { name: nota_en, label: "Nota harga (English, jika ada)", type: string }
